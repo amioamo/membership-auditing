@@ -50,9 +50,9 @@ Training seeds are `0`, `1`, and `2`. For images and text, the private subset is
 | Generator | 500 (also 1000, 5000) | all 10,000 CIFAR-10 test images | 20,000 hinge steps, batch 128, then 20,000 synthetic images |
 | Language model | 512 (also 128, 256) | 500 test texts | 640 steps, each text truncated to 256 tokens, from the public `gpt2` checkpoint |
 | Logistic regression | 2,000 | the next 15,000 rows | 500 iterations |
-| Classifier | 25,000 training images | 5,000 test images; member scores are a fixed sample of 5,000 training images | 100 epochs; four reference models on the holdout |
+| Classifier | 25,000 training images | 5,000 test images; member scores are all 25,000 training images | 100 epochs; four reference models on the holdout |
 
-The language-model private sizes 128 and 256 are training-set sizes. Token truncation stays at 256 in every size. The classifier's saved member scores are that 5,000-image evaluation sample. The paper's member census for this model is the census of those scored members.
+The language-model private sizes 128 and 256 are training-set sizes. Token truncation stays at 256 in every size. The classifier scores every one of its 25,000 training images. Its non-member scores remain a fixed sample of 5,000 test images. The paper's member census for this model is that full training set.
 
 ```bash
 python scripts/reproduce.py splits --setting generator --seed 0

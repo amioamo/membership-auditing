@@ -55,7 +55,7 @@ def _splits(setting: str, seed: int, n_private: int | None) -> None:
         drawn = classifier_seeds(seed, n_private)
         print(f"seed_label={drawn['label']}")
         print(f"victim_seed={drawn['victim']}")
-        print(f"member_eval={cfg['member_eval_size']} nonmember_eval={cfg['nonmember_size']}")
+        print(f"member_eval={n_private} nonmember_eval={cfg['nonmember_size']}")
         print(f"reference_models={cfg['reference_models']}")
 
 
@@ -273,8 +273,8 @@ def _classifier(args: argparse.Namespace) -> None:
         epochs=args.epochs,
         device=args.device,
     )
-    # The saved member scores are this evaluation sample. Training still uses every private image.
-    member_index = choose(private, int(cfg["member_eval_size"]), int(drawn["member_eval"]))
+    # The member census is every private training image.
+    member_index = np.sort(private)
     nonmember_index = choose(np.arange(len(test_set)), int(cfg["nonmember_size"]), int(drawn["nonmember_eval"]))
     victim_member = class_probability(victim, _loader(train_set, member_index, train=False))
     victim_nonmember = class_probability(victim, _loader(test_set, nonmember_index, train=False))
