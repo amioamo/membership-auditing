@@ -395,7 +395,17 @@ def mixture_threshold_lcb(
     F_sub = subgroup_cdfs(ref, labels, grid)
     F_up = np.minimum(F_sub + eps[:, None], 1.0)
     level = 1.0 - alpha
-    # Leftmost t with max_w F_w^{up}(t) >= 1-alpha.
+    # Below every observed score the empirical CDFs are 0, so the upper
+    # envelope is max_w sum_k w_k min(eps_k, 1). If that already reaches
+    # 1-alpha, the infimum in the upper-CDF definition is -inf. The same
+    # 1e-12 crossing test as the search keeps a floating-point undershoot
+    # from being replaced by the smallest observed score.
+    baseline = extremize_linear_over_weight_class(
+        np.minimum(eps, 1.0), w0, gamma, sense="max"
+    )
+    if baseline + 1e-12 >= level:
+        return float("-inf")
+    # Leftmost observed t with max_w F_w^{up}(t) >= 1-alpha.
     lo, hi = 0, len(grid) - 1
     best = None
     while lo <= hi:
