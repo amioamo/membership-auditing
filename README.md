@@ -1,5 +1,7 @@
 # Membership Auditing beyond a Single Reference Population
 
+Additional figures, per-seed results, and remarks are in [supplementary.pdf](supplementary.pdf). The code in this repository is under the MIT license in [LICENSE](LICENSE).
+
 ## Install
 
 ```bash
